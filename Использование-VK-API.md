@@ -49,7 +49,7 @@ public class VKListener implements Listener{
 		vk.polls().create(actor);
 	}
 ```
- - ### Использования метода с страницы ВК. [Клик](https://vk.com/dev/messages.send)
+ - ### Использования метода с документации ВК. [Клик](https://vk.com/dev/messages.send)
     - Метод messages.send отправляет сообщение по userId или же peerId (К примеру его можно получить с класса Conservation или же Message)
 ```
 import java.util.Random;
