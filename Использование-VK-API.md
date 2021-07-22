@@ -52,18 +52,6 @@ public class VKListener implements Listener{
  - ### Использования метода с страницы ВК. [Клик](https://vk.com/dev/messages.send)
     - Метод messages.send отправляет сообщение по userId или же peerId (К примеру его можно получить с класса Conservation или же Message)
 ```
-private final static VkApiClient vk = VKAPI.getInstance().getVK();
-	private final static GroupActor actor = VKAPI.getInstance().getActor();
-	private final static Random random = new Random();
-	@EventHandler
-	public void onMessage(VKMessageEvent e) {
-		try {
-			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Текст сообщения").execute();
-		} catch (ApiException | ClientException e1) {
-			e1.printStackTrace();
-		}
-	}
-```
 import java.util.Random;
 
 import org.bukkit.event.EventHandler;
