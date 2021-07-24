@@ -189,20 +189,27 @@ public class VKListener implements Listener{
 	@EventHandler
 	public void onMessage(VKMessageEvent e) throws ApiException, ClientException {
 		String command = "Какой id: ";
+                //Если сообщение не начинается на нашу переменную command, игнорируем
 		if (!(e.getMessage().getText().startsWith(command)))
 			return;
+                //Если юзер не ввел screenName
 		if (e.getMessage().getText().length() <= command.length())
 			return;
+                //Берём screenName из текста
 		String screenName = e.getMessage().getText().substring(command.length());
 		ResolveScreenNameResponse screenNameResponse = null;
+                //Ловим ошибку
 		try {
 			screenNameResponse = vk.utils().resolveScreenName(actor, screenName).execute();
 		} catch (Exception ex) {
+                        //Если наш плагин вывел ошибку
 			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Произошла ошибка!")
 					.execute();
 			return;
 		}
+ 
 		Integer id = 1;
+                //Если тип screenName группа
 		if (screenNameResponse.getType() == DomainResolvedType.GROUP) {
 			id = screenNameResponse.getGroupId(); // У групп свой id
 		} else { // Если это не группа используем getObjectId
