@@ -155,6 +155,8 @@ public class VKListener implements Listener{
 		// Устаналиваем цвет кнопки (Доступные цвета: DEFAULT, NEGATIVE, POSITIVE,
 		// PRIMARY)
 		button.setColor(KeyboardButtonColor.DEFAULT);
+                //Добавляем кнопку в линию
+		line1.add(button);
 		// Создаем вторую линию клавиатуры
 		List<KeyboardButton> line2 = new ArrayList<>();
 		// Добавляем кнопку в вторую линию
@@ -173,3 +175,42 @@ public class VKListener implements Listener{
 	}
 }
 ```
+- **Итог:**    
+![keyboard_example](https://i.ibb.co/Lvcg3fH/image.png)
+
+- ### Превращение screenName (У некоторых юзеров вместо id вк, используется текст, это и называется screenName) в id (1)  
+     - **В будущем вам могут пригодится использование других методов, к примеру узнать подписан ли юзер в вашу группу, поэтому советую почитать список [методов от ВК](https://vk.com/dev/methods)**
+
+```
+        private final static VkApiClient vk = VKAPI.getInstance().getVK();
+	private final static GroupActor actor = VKAPI.getInstance().getActor();
+	private final static Random random = new Random();
+
+	@EventHandler
+	public void onMessage(VKMessageEvent e) throws ApiException, ClientException {
+		String command = "Какой id: ";
+		if (!(e.getMessage().getText().startsWith(command)))
+			return;
+		if (e.getMessage().getText().length() <= command.length())
+			return;
+		String screenName = e.getMessage().getText().substring(command.length());
+		ResolveScreenNameResponse screenNameResponse = null;
+		try {
+			screenNameResponse = vk.utils().resolveScreenName(actor, screenName).execute();
+		} catch (Exception ex) {
+			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Произошла ошибка!")
+					.execute();
+			return;
+		}
+		Integer id = 1;
+		if (screenNameResponse.getType() == DomainResolvedType.GROUP) {
+			id = screenNameResponse.getGroupId(); // У групп свой id
+		} else { // Если это не группа используем getObjectId
+			id = screenNameResponse.getObjectId();
+		}
+		vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("ID: " + id).execute();
+	}
+```
+
+- **Итог:**
+![vk_resolve_screenname_example](https://i.ibb.co/Bwj5GY5/image.png)
