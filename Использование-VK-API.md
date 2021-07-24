@@ -22,6 +22,7 @@ public class VKListener implements Listener{
 ```
 
 import net.md_5.bungee.api.plugin.Listener;
+import net.md_5.bungee.event.EventHandler;
 
 import com.ubivashka.vk.bungee.events.VKMessageEvent;
 
@@ -76,10 +77,99 @@ public class VKListener implements Listener{
 			// VK выведет ошибку), выставляем peerId (вместо него мы можем использовать
 			// userId, чтобы написать только 1 человеку), поле message обязательно если в
 			// сообщений нету прикрепленных фотографий, или фото
+
 			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Текст сообщения").execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
 		}
+	}
+}
+```
+   - ### Пример создания клавиатуры
+     - **Советую прочитать про [структуру данных](https://vk.com/dev/bots_docs_3?f=4.2.%20%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) клавиатуры для лучшего понимания**
+```
+import java.util.Random;
+
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+import com.ubivashka.vk.spigot.VKAPI;
+import com.ubivashka.vk.spigot.events.VKMessageEvent;
+import com.vk.api.sdk.client.VkApiClient;
+import com.vk.api.sdk.client.actors.GroupActor;
+import com.vk.api.sdk.exceptions.ApiException;
+import com.vk.api.sdk.exceptions.ClientException;
+
+public class VKListener implements Listener{
+	private final static VkApiClient vk = VKAPI.getInstance().getVK();
+	private final static GroupActor actor = VKAPI.getInstance().getActor();
+	private final static Random random = new Random();
+	@EventHandler
+	public void onMessage(VKMessageEvent e) {
+		try {
+			// keyboard прикрепляет клавиатуру в сообщение, если прикрепить null, то
+			// клавиатура исчезнет
+			vk.messages().send(actor).randomId(random.nextInt(10000)).keyboard(createKeyboard()).peerId(e.getPeer())
+					.message("Текст сообщения").execute();
+		} catch (ApiException | ClientException e1) {
+			e1.printStackTrace();
+		}
+	}
+
+	public Keyboard createKeyboard() {
+		// Создаем пустую клавиатуру
+		Keyboard keyboard = new Keyboard();
+		// Создаем двухмерный список
+		List<List<KeyboardButton>> allKey = new ArrayList<>();
+		// Создаем первую линию клавиатуры
+		List<KeyboardButton> line1 = new ArrayList<>();
+		// Создаем кнопку
+		KeyboardButton button = new KeyboardButton();
+		// Создаем действие при нажатии на кнопку
+		KeyboardButtonAction action = new KeyboardButtonAction();
+		// Устанавливаем текст на кнопке
+		action.setLabel("Текст на кнопку");
+		// Тип кнопки (Доступные типы: CALLBACK, OPEN_APP, OPEN_LINK,
+		// OPEN_PHOTO, START, TEXT, VKPAY)
+		// CALLBACK - CallBack кнопка, и при нажатии на кнопку вызывается ивент
+		// VKCallbackButtonPressEvent. Советую использовать
+		// action.setPayload("тутУникальныйТекстДляКнопки") для того чтобы можно было
+		// иметь много callback кнопок, и чтобы каждый из них отвечал за определенные
+		// действия
+
+		// OPEN_APP - action.setAppId(id приложения) чтобы установить какое приложение
+		// ВК должно открываться
+
+		// OPEN_LINK - action.setLink(ссылка) чтобы установить открытие ссылки при
+		// нажатии
+
+		// START - клавиатура появляется если у пользователя нету переписки с ботом
+
+		// TEXT - вводит текст в Label (В нашем случае пользователь введёт 'Текст на
+		// кнопку') от имени пользователя
+
+		action.setType(TemplateActionTypeNames.TEXT);
+		// Устанавливаем действие при клике
+		button.setAction(action);
+
+		// Устаналиваем цвет кнопки (Доступные цвета: DEFAULT, NEGATIVE, POSITIVE,
+		// PRIMARY)
+		button.setColor(KeyboardButtonColor.DEFAULT);
+		// Создаем вторую линию клавиатуры
+		List<KeyboardButton> line2 = new ArrayList<>();
+		// Добавляем кнопку в вторую линию
+		line2.add(new KeyboardButton()
+				.setAction(new KeyboardButtonAction().setLabel("/помощь").setType(TemplateActionTypeNames.TEXT))
+				.setColor(KeyboardButtonColor.NEGATIVE));
+		// Добавляем линии в наш двухмерный список
+		allKey.add(line1);
+		allKey.add(line2);
+		// keyboard.setInline(true) Прикрепляет клавиатуру на сообщение
+		// keyboard.setOneTime(true) После использования клавиатура исчезает
+		// ВНИМАНИЕ! Inline и OneTime вместе не работают
+		// Устанавливаем кнопки (Нужно выставить двухмерный массив)
+		keyboard.setButtons(allKey);
+		return keyboard;
 	}
 }
 ```
