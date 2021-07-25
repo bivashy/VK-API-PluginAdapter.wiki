@@ -1,3 +1,55 @@
+[![](https://jitpack.io/v/U61vashka/VK-API-Spigot-Bungee.svg)](https://jitpack.io/#U61vashka/VK-API-Spigot-Bungee)
+## Установка в проект
+  **Прежде чем использовать VK-API, вам нужно импортировать её в свой проект**
+  ### Maven
+  **Чтобы импортировать добавьте это в ваш pom.xml или Gradle.build** <br/>
+  **Замените {Версия} на нынешнюю версию**
+```xml
+        <repositories>
+		<repository>
+		    <id>jitpack.io</id>
+		    <url>https://jitpack.io</url>
+		</repository>
+	</repositories>
+        <dependencies>
+           <dependency>
+             <groupId>com.github.U61vashka</groupId>
+	     <artifactId>VK-API-Spigot-Bungee</artifactId>
+	     <version>{Версия}</version>
+          </dependency>
+        </dependencies>
+```
+
+  ### Gradle
+
+```gradle
+        repositories {
+		maven { url 'https://jitpack.io' }
+	}
+         
+        dependencies {
+	        implementation 'com.github.U61vashka:VK-API-Spigot-Bungee:{Версия}'
+	}
+```
+  ### Зависимость в plugin.yml
+**Следующий шаг добавить в plugin.yml VK-API как depend или же softdepend <br/>**
+
+**Пример SoftDepend**:
+```yaml
+name: ExamplePlugin
+version: 1.0
+author: author
+main: your.main.path.here
+softdepend: [VK-API] # Используйте это если ваш плагин использует VK-API, но может работать без него
+```
+**Пример Depend**:
+```yaml
+name: ExamplePlugin
+version: 1.0
+author: author
+main: your.main.path.here
+depend: [VK-API] # Используйте это если ваш не плагин работает без VK-API
+```
 ## Базовое использование VK-API.
   ### Ивенты
   - **[Список ивентов](https://github.com/U61vashka/VK-API-Spigot-Bungee/wiki/%D0%98%D0%B2%D0%B5%D0%BD%D1%82%D1%8B-VK-API)**
