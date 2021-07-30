@@ -161,7 +161,7 @@ public class VKListener implements Listener{
 		try {
 			// keyboard прикрепляет клавиатуру в сообщение, если прикрепить null, то
 			// клавиатура исчезнет
-			vk.messages().send(actor).randomId(random.nextInt(10000)).keyboard(createKeyboard()).peerId(e.getPeer())
+			vk.messages().send(actor).randomId(random.nextInt()).keyboard(createKeyboard()).peerId(e.getPeer())
 					.message("Текст сообщения").execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
