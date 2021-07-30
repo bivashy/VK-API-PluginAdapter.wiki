@@ -130,7 +130,7 @@ public class VKListener implements Listener{
 			// userId, чтобы написать только 1 человеку), поле message обязательно если в
 			// сообщений нету прикрепленных фотографий, или фото
 
-			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Текст сообщения").execute();
+			vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("Текст сообщения").execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
 		}
@@ -255,7 +255,7 @@ public class VKListener implements Listener{
 			screenNameResponse = vk.utils().resolveScreenName(actor, screenName).execute();
 		} catch (Exception ex) {
                         //Если наш плагин вывел ошибку
-			vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("Произошла ошибка!")
+			vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("Произошла ошибка!")
 					.execute();
 			return;
 		}
@@ -267,7 +267,7 @@ public class VKListener implements Listener{
 		} else { // Если это не группа используем getObjectId
 			id = screenNameResponse.getObjectId();
 		}
-		vk.messages().send(actor).randomId(random.nextInt(10000)).peerId(e.getPeer()).message("ID: " + id).execute();
+		vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("ID: " + id).execute();
 	}
 ```
 
