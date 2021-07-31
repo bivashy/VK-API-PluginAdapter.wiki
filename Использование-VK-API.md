@@ -94,7 +94,8 @@ public class VKListener implements Listener{
     - **При использовании execute, этот метод выкинет API exception(Ошибка на стороне сервера(Примеры: синтаксическая ошибка, неправильный аргумент)), либо же ClientException(Ошибка на стороне клиента (Пример: нету доступа к сайту)). Поэтому всегда нужно закрывать с помощью try catch эти ошибки.**
     - **В некоторых методах ВК API присутствует GroupActor, и вместо него используется UserActor. Не пытайтесь использовать ивент если там нужно передать UserActor или ServiceActor (Если конечно же нету ключа доступа к вк аккаунту)**
         - **К примеру:**
-```private final static VkApiClient vk = VKAPI.getInstance().getVK();
+```
+        private final static VkApiClient vk = VKAPI.getInstance().getVK();
 	private final static GroupActor actor = VKAPI.getInstance().getActor();
 
 	private void createPoll() {
