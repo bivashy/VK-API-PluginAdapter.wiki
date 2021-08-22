@@ -95,12 +95,12 @@ public class VKListener implements Listener{
     - **В некоторых методах ВК API присутствует GroupActor, и вместо него используется UserActor. Не пытайтесь использовать ивент если там нужно передать UserActor или ServiceActor (Если конечно же нету ключа доступа к вк аккаунту)**
         - **К примеру:**
 ```
-        private final static VkApiClient vk = VKAPI.getInstance().getVK();
-	private final static GroupActor actor = VKAPI.getInstance().getActor();
+        private final static VkApiClient VK= VKAPI.getInstance().getVK();
+	private final static GroupActor ACTOR= VKAPI.getInstance().getActor();
 
 	private void createPoll() {
                 //У нас возникает синтаксическая ошибка, потому что create принимает UserActor, но не принимает GroupActor. Из чего мы можем понять то что нельзя создать опрос через группу используя VK-API
-		vk.polls().create(actor);
+		VK.polls().create(ACTOR);
 	}
 ```
  - ### Пример использования метода с документации ВК. [Клик](https://vk.com/dev/messages.send)
@@ -119,9 +119,9 @@ import com.vk.api.sdk.exceptions.ApiException;
 import com.vk.api.sdk.exceptions.ClientException;
 
 public class VKListener implements Listener{
-	private final static VkApiClient vk = VKAPI.getInstance().getVK();
-	private final static GroupActor actor = VKAPI.getInstance().getActor();
-	private final static Random random = new Random();
+	private final static VkApiClient VK = VKAPI.getInstance().getVK();
+	private final static GroupActor ACTOR = VKAPI.getInstance().getActor();
+	private final static Random RANDOM = new Random();
 	@EventHandler
 	public void onMessage(VKMessageEvent e) {
 		try {
@@ -131,7 +131,7 @@ public class VKListener implements Listener{
 			// userId, чтобы написать только 1 человеку), поле message обязательно если в
 			// сообщений нету прикрепленных фотографий, или фото
 
-			vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("Текст сообщения").execute();
+			VK.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("Текст сообщения").execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
 		}
@@ -154,15 +154,15 @@ import com.vk.api.sdk.exceptions.ApiException;
 import com.vk.api.sdk.exceptions.ClientException;
 
 public class VKListener implements Listener{
-	private final static VkApiClient vk = VKAPI.getInstance().getVK();
-	private final static GroupActor actor = VKAPI.getInstance().getActor();
-	private final static Random random = new Random();
+	private final static VkApiClient VK = VKAPI.getInstance().getVK();
+	private final static GroupActor ACTOR = VKAPI.getInstance().getActor();
+	private final static Random RANDOM = new Random();
 	@EventHandler
 	public void onMessage(VKMessageEvent e) {
 		try {
 			// keyboard прикрепляет клавиатуру в сообщение, если прикрепить null, то
 			// клавиатура исчезнет
-			vk.messages().send(actor).randomId(random.nextInt()).keyboard(createKeyboard()).peerId(e.getPeer())
+			VK.messages().send(ACTOR).randomId(RANDOM.nextInt()).keyboard(createKeyboard()).peerId(e.getPeer())
 					.message("Текст сообщения").execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
@@ -235,9 +235,9 @@ public class VKListener implements Listener{
      - **В будущем вам могут пригодится использование других методов, к примеру узнать подписан ли юзер в вашу группу, поэтому советую почитать список [методов от ВК](https://vk.com/dev/methods)**
 
 ```
-        private final static VkApiClient vk = VKAPI.getInstance().getVK();
-	private final static GroupActor actor = VKAPI.getInstance().getActor();
-	private final static Random random = new Random();
+        private final static VkApiClient VK = VKAPI.getInstance().getVK();
+	private final static GroupActor ACTOR = VKAPI.getInstance().getActor();
+	private final static Random RANDOM = new Random();
 
 	@EventHandler
 	public void onMessage(VKMessageEvent e) throws ApiException, ClientException {
@@ -253,10 +253,10 @@ public class VKListener implements Listener{
 		ResolveScreenNameResponse screenNameResponse = null;
                 //Ловим ошибку
 		try {
-			screenNameResponse = vk.utils().resolveScreenName(actor, screenName).execute();
+			screenNameResponse = VK.utils().resolveScreenName(ACTOR, screenName).execute();
 		} catch (Exception ex) {
                         //Если наш плагин вывел ошибку
-			vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("Произошла ошибка!")
+			VK.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("Произошла ошибка!")
 					.execute();
 			return;
 		}
@@ -268,7 +268,7 @@ public class VKListener implements Listener{
 		} else { // Если это не группа используем getObjectId
 			id = screenNameResponse.getObjectId();
 		}
-		vk.messages().send(actor).randomId(random.nextInt()).peerId(e.getPeer()).message("ID: " + id).execute();
+		VK.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("ID: " + id).execute();
 	}
 ```
 
