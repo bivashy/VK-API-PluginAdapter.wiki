@@ -1,4 +1,4 @@
-[![](https://jitpack.io/v/U61vashka/VK-API-Spigot-Bungee.svg)](https://jitpack.io/#U61vashka/VK-API-Spigot-Bungee)
+[![](https://jitpack.io/v/U61vashka/VK-API-Bukkit-Bungee.svg)](https://jitpack.io/#U61vashka/VK-API-Bukkit-Bungee)
 ## Установка в проект
   **Прежде чем использовать VK-API, вам нужно импортировать её в свой проект**
   ### Maven
@@ -14,7 +14,7 @@
         <dependencies>
            <dependency>
              <groupId>com.github.U61vashka</groupId>
-	     <artifactId>VK-API-Spigot-Bungee</artifactId>
+	     <artifactId>VK-API-Bukkit-Bungee</artifactId>
 	     <version>{Версия}</version>
           </dependency>
         </dependencies>
@@ -28,7 +28,7 @@
 	}
          
         dependencies {
-	        implementation 'com.github.U61vashka:VK-API-Spigot-Bungee:{Версия}'
+	        implementation 'com.github.U61vashka:VK-API-Bukkit-Bungee:{Версия}'
 	}
 ```
   ### Зависимость в plugin.yml
