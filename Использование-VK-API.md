@@ -4,19 +4,20 @@
   ### Maven
   **Чтобы импортировать добавьте это в ваш pom.xml или Gradle.build** <br/>
   **Замените {Версия} на нынешнюю версию**
+  **Замените [модуль] на доступные модули: bukkit,bungee,velocity,core**
 ```xml
         <repositories>
-		<repository>
-		    <id>jitpack.io</id>
-		    <url>https://jitpack.io</url>
-		</repository>
+            <repository>
+                <id>jitpack.io</id>
+                <url>https://jitpack.io</url>
+            </repository>
 	</repositories>
         <dependencies>
-           <dependency>
-             <groupId>com.github.U61vashka</groupId>
-	     <artifactId>VK-API-Bukkit-Bungee</artifactId>
-	     <version>{Версия}</version>
-          </dependency>
+            <dependency>
+	        <groupId>com.github.U61vashka.VK-API-Bukkit-Bungee</groupId>
+	        <artifactId>vk-api.[модуль]</artifactId>
+	        <version>{Версия}</version>
+	    </dependency>
         </dependencies>
 ```
 
