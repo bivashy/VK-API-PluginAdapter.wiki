@@ -29,7 +29,7 @@
 	}
          
         dependencies {
-	        implementation 'com.github.U61vashka:VK-API-Bukkit-Bungee:{Версия}'
+	        implementation 'com.github.U61vashka.VK-API-Bukkit-Bungee:vk-api.[модуль]:{Версия}'
 	}
 ```
   ### Зависимость в plugin.yml
