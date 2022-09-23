@@ -51,6 +51,29 @@ author: author
 main: your.main.path.here
 depend: [VK-API] # Используйте это если ваш не плагин работает без VK-API
 ```
+
+***
+
+# Ошибка Provider org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor not found при компиляции, почините!!!
+  ### Чтобы исправить запустите компиляцию с аргументом: "-proc:none"
+  ### Если у вас плагин maven-compiler-plugin:
+    
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-proc:none</arg> <---------- Вот такой аргумент компиляции нужно добавить.
+                    </compilerArgs>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+    
+  
+***
+
 ## Базовое использование VK-API.
   ### Ивенты
   - **[Список ивентов](https://github.com/U61vashka/VK-API-Spigot-Bungee/wiki/%D0%98%D0%B2%D0%B5%D0%BD%D1%82%D1%8B-VK-API)**
