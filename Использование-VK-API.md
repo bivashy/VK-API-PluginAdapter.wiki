@@ -17,6 +17,7 @@
 	        <groupId>com.github.U61vashka.VK-API-Bukkit-Bungee</groupId>
 	        <artifactId>vk-api.[модуль]</artifactId>
 	        <version>{Версия}</version>
+                <scope>provided</scope>
 	    </dependency>
         </dependencies>
 ```
