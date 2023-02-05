@@ -1,10 +1,10 @@
-[![](https://jitpack.io/v/U61vashka/VK-API-Bukkit-Bungee.svg)](https://jitpack.io/#U61vashka/VK-API-Bukkit-Bungee)
+[![](https://jitpack.io/v/U61vashka/VK-API-PluginAdapter.svg)](https://jitpack.io/#U61vashka/VK-API-PluginAdapter)
+
 ## Установка в проект
-  **Прежде чем использовать VK-API, вам нужно импортировать её в свой проект**
+  Замените {Версия} на нынешнюю версию ([![](https://jitpack.io/v/U61vashka/VK-API-PluginAdapter.svg)](https://jitpack.io/#U61vashka/VK-API-PluginAdapter))
+
+  Замените {модуль} на доступные модули: **bukkit, bungee, velocity, core**
   ### Maven
-  **Чтобы импортировать добавьте это в ваш pom.xml или Gradle.build** <br/>
-  **Замените {Версия} на нынешнюю версию**
-  **Замените [модуль] на доступные модули: bukkit,bungee,velocity,core**
 ```xml
         <repositories>
             <repository>
@@ -14,8 +14,8 @@
 	</repositories>
         <dependencies>
             <dependency>
-	        <groupId>com.github.U61vashka.VK-API-Bukkit-Bungee</groupId>
-	        <artifactId>vk-api.[модуль]</artifactId>
+	        <groupId>com.github.U61vashka.VK-API-PluginAdapter</groupId>
+	        <artifactId>vk-api.{модуль}</artifactId>
 	        <version>{Версия}</version>
                 <scope>provided</scope>
 	    </dependency>
@@ -30,34 +30,32 @@
 	}
          
         dependencies {
-	        implementation 'com.github.U61vashka.VK-API-Bukkit-Bungee:vk-api.[модуль]:{Версия}'
+	        implementation 'com.github.U61vashka.VK-API-PluginAdapter:vk-api.{модуль}:{Версия}'
 	}
 ```
   ### Зависимость в plugin.yml
-**Следующий шаг добавить в plugin.yml VK-API как depend или же softdepend <br/>**
-
-**Пример SoftDepend**:
+**SoftDepend**:
 ```yaml
 name: ExamplePlugin
 version: 1.0
 author: author
 main: your.main.path.here
-softdepend: [VK-API] # Используйте это если ваш плагин использует VK-API, но может работать без него
+softdepend: [VK-API] # Используйте если ваш плагин работает и без VK-API
 ```
-**Пример Depend**:
+**Depend**:
 ```yaml
 name: ExamplePlugin
 version: 1.0
 author: author
 main: your.main.path.here
-depend: [VK-API] # Используйте это если ваш не плагин работает без VK-API
+depend: [VK-API] # Используйте если ваш не плагин работает без VK-API
 ```
 
 ***
 
-# Ошибка Provider org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor not found при компиляции, почините!!!
-  ### Чтобы исправить запустите компиляцию с аргументом: "-proc:none"
-  ### Если у вас плагин maven-compiler-plugin:
+# Ошибка Provider org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor not found при компиляции
+  - Чтобы исправить запустите компиляцию с аргументом: "-proc:none"
+  - Если у вас плагин maven-compiler-plugin:
     
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -79,14 +77,8 @@ depend: [VK-API] # Используйте это если ваш не плаги
   ### Ивенты
   - **[Список ивентов](https://github.com/U61vashka/VK-API-Spigot-Bungee/wiki/%D0%98%D0%B2%D0%B5%D0%BD%D1%82%D1%8B-VK-API)**
 
-  **Спигот**
+  **Bukkit или Bungee**
 ```
-
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-
-import com.ubivashka.vk.bukkit.events.VKMessageEvent;
-
 public class VKListener implements Listener{
 	
 	@EventHandler
@@ -95,101 +87,47 @@ public class VKListener implements Listener{
 	}
 }
 ```
-  **Банжа**
-```
+## Использование методов с [VK документации](https://dev.vk.com/reference)
+P.S. Так же вы можете посмотреть [примеры](https://github.com/U61vashka/VK-API-PluginAdapter/tree/main/examples) плагина
 
-import net.md_5.bungee.api.plugin.Listener;
-import net.md_5.bungee.event.EventHandler;
+---
 
-import com.ubivashka.vk.bungee.events.VKMessageEvent;
+Пример использования метода с документации ВК. https://dev.vk.com/method/messages.send
 
+Метод messages.send отправляет сообщение по userId или же peerId
+```java
 public class VKListener implements Listener{
-	
-	@EventHandler
-	public void onVKMessage(VKMessageEvent e) {
-		
-	}
-}
-```
-## Использование методов с VK Java SDK
-## Так же вы можете посмотреть [примеры](https://github.com/U61vashka/VK-API-Bukkit-Bungee/tree/main/examples) плагина
-### Внимание!!! Все методы VK Java SDK могут использоваться в Bukkit, Bungee, Velocity
- - ### Условия методов
-      - **Если вы собираетесь отправить сообщение/конвертировать буквенный id юзера в цифренный, нужно использовать метод execute() (Не касается создания объектов к примеру клавиатур)**
-    - **При использовании execute, этот метод выкинет API exception(Ошибка на стороне сервера(Примеры: синтаксическая ошибка, неправильный аргумент)), либо же ClientException(Ошибка на стороне клиента (Пример: нету доступа к сайту)). Поэтому всегда нужно закрывать с помощью try catch эти ошибки.**
-    - **В некоторых методах VK API присутствует GroupActor, и вместо него используется UserActor. Не пытайтесь использовать ивент если там нужно передать UserActor или ServiceActor (Если конечно же нету ключа доступа к вк аккаунту)**
-        - **К примеру:**
-```
-        // В примере используется баккит, но вы можете так же сделать и в банже и в Velocity:
-        // BungeeVkApiPlugin.getInstance().getVkApiProvider()...
-        // VelocityVkApiPlugin.getInstance().getVkApiProvider()...
-        private final static VkApiClient VK = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider().getVkApiClient();
-	private final static GroupActor ACTOR = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider().getActor();
-
-	private void createPoll() {
-                //У нас возникает синтаксическая ошибка, потому что create принимает UserActor, но не принимает GroupActor. Из чего мы можем понять то что нельзя создать опрос через группу используя VK-API
-		VK.polls().create(ACTOR);
-	}
-```
- - ### Пример использования метода с документации ВК. [Клик](https://vk.com/dev/messages.send)
-    - Метод messages.send отправляет сообщение по userId или же peerId (К примеру его можно получить с класса Conservation или же Message)
-```
-import java.util.Random;
-
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-
-import com.ubivashka.vk.bukkit.BukkitVkApiPlugin;
-import com.ubivashka.vk.bukkit.events.VKMessageEvent;
-import com.vk.api.sdk.client.VkApiClient;
-import com.vk.api.sdk.client.actors.GroupActor;
-import com.vk.api.sdk.exceptions.ApiException;
-import com.vk.api.sdk.exceptions.ClientException;
-
-public class VKListener implements Listener{
-	private final static VkApiClient CLIENT = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
+	private static final VkApiClient CLIENT = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
 			.getVkApiClient();
-	private final static GroupActor ACTOR = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
+	private static final GroupActor ACTOR = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
 			.getActor();
 	private final static Random RANDOM = new Random();
+
 	@EventHandler
 	public void onMessage(VKMessageEvent e) {
 		try {
-                              // Сначало мы добавляем в метод send аргумент GroupActor (Чтобы передался его
-			// id), после этого добавляем randomId(его обязательно нужно передавать, иначе
-			// VK выведет ошибку), выставляем peerId (вместо него мы можем использовать
-			// userId, чтобы написать только 1 человеку), поле message обязательно если в
-			// сообщений нету прикрепленных фотографий, или фото
-
-			CLIENT.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("Текст сообщения").execute();
-		} catch (ApiException | ClientException e1) {
-			e1.printStackTrace();
+			CLIENT.messages().send(ACTOR)
+                                         .randomId(RANDOM.nextInt())
+                                         .peerId(e.getPeer())
+                                         .message("Текст сообщения")
+                                         .execute();
+		} catch (ApiException | ClientException ex) {
+			ex.printStackTrace();
 		}
 	}
 }
 ```
-   - ### Пример создания клавиатуры
-     - **Советую прочитать про [структуру](https://vk.com/dev/bots_docs_3?f=4.2.%20%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) клавиатуры для лучшего понимания**
-```
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
+Данный код будет отвечать на все наши сообщения `Текст сообщения`:
 
-import com.ubivashka.vk.bukkit.BukkitVkApiPlugin;
-import com.ubivashka.vk.bukkit.events.VKMessageEvent;
-import com.vk.api.sdk.client.VkApiClient;
-import com.vk.api.sdk.client.actors.GroupActor;
-import com.vk.api.sdk.exceptions.ApiException;
-import com.vk.api.sdk.exceptions.ClientException;
-import com.vk.api.sdk.objects.messages.Keyboard;
-import com.vk.api.sdk.objects.messages.KeyboardButton;
-import com.vk.api.sdk.objects.messages.KeyboardButtonAction;
-import com.vk.api.sdk.objects.messages.KeyboardButtonColor;
-import com.vk.api.sdk.objects.messages.TemplateActionTypeNames;
+![messages.send-example](https://user-images.githubusercontent.com/85439143/216826862-29a4b113-661c-4c24-baf6-775ae0ed6855.png)
+---
 
+Пример создания и отправки клавиатуры
+
+Советую прочитать про [структуру](https://vk.com/dev/bots_docs_3?f=4.2.%20%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) клавиатуры для лучшего понимания
+
+```java
 public class KeyboardExample implements Listener {
 	private final static VkApiClient CLIENT = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
 			.getVkApiClient();
@@ -204,8 +142,12 @@ public class KeyboardExample implements Listener {
 		try {
 			// keyboard прикрепляет клавиатуру в сообщение, если прикрепить null, то
 			// клавиатура исчезнет
-			CLIENT.messages().send(ACTOR).randomId(RANDOM.nextInt()).keyboard(createKeyboard()).peerId(e.getPeer()) // https://vk.com/dev/messages.send
-					.message("Текст сообщения").execute();
+			CLIENT.messages().send(ACTOR)
+                                         .randomId(RANDOM.nextInt())
+                                         .keyboard(createKeyboard())
+                                         .peerId(e.getPeer())
+					 .message("Текст сообщения")
+                                         .execute();
 		} catch (ApiException | ClientException e1) {
 			e1.printStackTrace();
 		}
@@ -271,13 +213,16 @@ public class KeyboardExample implements Listener {
 }
 
 ```
-- **Итог:**    
+
+В результате мы отправляем 2 кнопки которые находятся в двух строках
+
 ![keyboard_example](https://i.ibb.co/Lvcg3fH/image.png)
 
-- ### Превращение screenName (У некоторых юзеров вместо id вк, используется текст, это и называется screenName) в id (1)  
-     - **В будущем вам могут пригодится использование других методов, к примеру узнать подписан ли юзер в вашу группу, поэтому советую почитать список [методов от ВК](https://vk.com/dev/methods)**
+---
 
-```
+Превращение буквенного айди (screen name) в цифренный айди (id)
+
+```java
         private final static VkApiClient CLIENT = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
 			.getVkApiClient();
 	private final static GroupActor ACTOR = BukkitVkApiPlugin.getPlugin(BukkitVkApiPlugin.class).getVkApiProvider()
@@ -287,29 +232,43 @@ public class KeyboardExample implements Listener {
 	@EventHandler
 	public void onMessage(VKMessageEvent e) throws ApiException, ClientException {
 		String command = "Какой id: ";
+
 		if (!(e.getMessage().getText().startsWith(command)))
 			return;
-		if (e.getMessage().getText().length() <= command.length())
+
+		if (e.getMessage().getText().length() == command.length())
 			return;
+
 		String screenName = e.getMessage().getText().substring(command.length());
 		ResolveScreenNameResponse screenNameResponse = null;
 		try {
-			screenNameResponse = CLIENT.utils().resolveScreenName(ACTOR, screenName).execute(); // https://vk.com/dev/utils.resolveScreenName
-		} catch (ApiException | ClientException ignored) {
-			CLIENT.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("Произошла ошибка!") // https://vk.com/dev/messages.send
-					.execute();
+			screenNameResponse = CLIENT.utils()
+                                                   .resolveScreenName(ACTOR, screenName)
+                                                   .execute();
+		} catch (ApiException | ClientException ex) {
+			CLIENT.messages().send(ACTOR)
+                                         .randomId(RANDOM.nextInt())
+                                         .peerId(e.getPeer())
+                                         .message("Произошла ошибка!")
+					 .execute();
+                        ex.printStackTrace();
 			return;
 		}
-		Integer id = 1;
+
+		int id = 1;
 		if (screenNameResponse.getType() == DomainResolvedType.GROUP) {
-			id = screenNameResponse.getGroupId(); // У групп свой id
-		} else { // Если это не группа используем getObjectId
+			id = screenNameResponse.getGroupId();
+		} else {
 			id = screenNameResponse.getObjectId();
 		}
-		CLIENT.messages().send(ACTOR).randomId(RANDOM.nextInt()).peerId(e.getPeer()).message("ID: " + id).execute(); // 
-https://vk.com/dev/messages.send
+		CLIENT.messages().send(ACTOR)
+                                 .randomId(RANDOM.nextInt())
+                                 .peerId(e.getPeer())
+                                 .message("ID: " + id)
+                                 .execute();
 	}
 ```
 
-- **Итог:**
-![vk_resolve_screenname_example](https://i.ibb.co/Bwj5GY5/image.png)
+В итоге мы реализовали простого вк бота который получает цифренный айди, из буквенного:
+
+![resolve-screen-name-bot](https://user-images.githubusercontent.com/85439143/216828116-49249c20-c419-48c1-99d5-b352cbb8de50.png)
